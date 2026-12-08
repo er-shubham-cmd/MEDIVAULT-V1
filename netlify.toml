@@ -1,0 +1,11 @@
+[build]
+  # The deployable app is the Next.js 14 frontend; the Python FastAPI backend
+  # in medivault-ai/backend must be hosted separately.
+  base = "medivault-ai/frontend"
+  # Install dependencies first: there is no lockfile, and CLI-driven builds
+  # don't run an install step on their own.
+  command = "npm install --no-audit --no-fund && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
